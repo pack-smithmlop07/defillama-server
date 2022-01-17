@@ -6,7 +6,6 @@ import {
   putHourlyDexVolumeRecord,
   putMonthlyDexVolumeRecord,
 } from "../dexVolumes/dexVolumeRecords";
-import { PUT_DAILY_VOLUME_ERROR, reportDexVolumeError } from "../utils/error";
 import {
   calcIsNewDay,
   getTimestampAtStartOfHour,
@@ -77,6 +76,8 @@ const getVolumesFromStart = async ({
   end: number;
 }) => {
   const volumes = [];
+
+  // here add start of day or prev day if timestamp starts at 12:00
 
   // Get everyday up to today
   for (let timestamp = start; timestamp <= end; timestamp += DAY) {
