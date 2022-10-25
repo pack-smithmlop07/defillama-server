@@ -42,7 +42,13 @@ async function getAndStore(
   protocol: Protocol,
   dailyItems: DailyItems
 ) {
-  const { ethereumBlock, chainBlocks } = await getBlocksRetry(timestamp);
+  let ethereumBlock = 1e15, chainBlocks = {}
+  if (!process.env.SKIP_BLOCK_FETCH) {
+    const res = await getBlocksRetry(timestamp)
+    ethereumBlock = res.ethereumBlock
+    chainBlocks = res.chainBlocks
+  }
+
   const adapterModule = await importAdapter(protocol)
   const tvl = await storeTvl(
     timestamp,
@@ -106,4 +112,8 @@ const main = async () => {
     await Promise.all(batchedActions);
   }
 };
-main();
+main().then(() => {
+  console.log('Done!!!')
+  process.exit(0)
+})
+
