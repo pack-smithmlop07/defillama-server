@@ -60,17 +60,17 @@ const handler = async (event: AWSLambda.APIGatewayEvent): Promise<IResponse> => 
           dayTvl += tvl;
 
           if (protocol.doublecounted && params["doublecounted"] !== "true") {
-            dayTvl -= tvl;
+            // dayTvl -= tvl;
           }
 
           if (protocol.category?.toLowerCase() === "liquid staking" && params["liquidstaking"] !== "true") {
-            dayTvl -= tvl;
+            // dayTvl -= tvl;
           }
 
           // if protocol is both doublecounted and liquid staking, add tvl as we have subtracted it twice above
           if (protocol.doublecounted && protocol.category?.toLowerCase() === "liquid staking") {
             if (params["doublecounted"] !== "true" && params["liquidstaking"] !== "true") {
-              dayTvl += tvl;
+              // dayTvl += tvl;
             }
           }
         }
