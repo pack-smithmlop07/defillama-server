@@ -8,6 +8,7 @@ import {
   dailyTvl,
   dailyUsdTokensTvl,
 } from "../utils/getLastRecord";
+import { getHistoricalValues } from "../utils/shared/dynamodb";
 import { getClosestDayStartTimestamp } from "../utils/date";
 import { storeTvl } from "../storeTvlInterval/getAndStoreTvl";
 import {
@@ -79,17 +80,6 @@ async function getAndStore(
   else failed = 0
 }
 
-function getDailyItems(pk: string) {
-  return dynamodb
-    .query({
-      ExpressionAttributeValues: {
-        ":pk": pk,
-      },
-      KeyConditionExpression: "PK = :pk",
-    })
-    .then((res) => res.Items);
-}
-
 const main = async () => {
   console.log('DRY RUN: ', !!process.env.DRY_RUN)
   const protocolToRefill = process.argv[2]
@@ -103,9 +93,9 @@ const main = async () => {
   if (adapter.timetravel === false) {
     throw new Error("Adapter doesn't support refilling");
   }
-  const dailyTvls = await getDailyItems(dailyTvl(protocol.id));
-  const dailyTokens = await getDailyItems(dailyTokensTvl(protocol.id));
-  const dailyUsdTokens = await getDailyItems(dailyUsdTokensTvl(protocol.id));
+  const dailyTvls = await getHistoricalValues(dailyTvl(protocol.id));
+  const dailyTokens = await getHistoricalValues(dailyTokensTvl(protocol.id));
+  const dailyUsdTokens = await getHistoricalValues(dailyUsdTokensTvl(protocol.id));
   const dailyItems = [dailyTvls, dailyTokens, dailyUsdTokens];
   const start = adapter.start ?? 0;
   const now = Math.round(Date.now() / 1000);
