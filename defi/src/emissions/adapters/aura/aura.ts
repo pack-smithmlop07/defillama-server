@@ -7,21 +7,24 @@ export default async function main(
   chain: any,
   amount: number,
 ): Promise<AdapterResult[]> {
-  const start = await call({
-    abi: abi.startTime,
-    chain,
-    target,
-  });
-  const end = await call({
-    abi: abi.endTime,
-    chain,
-    target,
-  });
-  const token = await call({
-    abi: abi.rewardToken,
-    chain,
-    target,
-  });
+  const [start, end, token] = await Promise.all([
+    call({
+      abi: abi.startTime,
+      chain,
+      target,
+    }),
+    call({
+      abi: abi.endTime,
+      chain,
+      target,
+    }),
+    call({
+      abi: abi.rewardToken,
+      chain,
+      target,
+    }),
+  ]);
+
   return [
     {
       type: "linear",
