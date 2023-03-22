@@ -5,8 +5,8 @@ import data from '../index'
 //import { IJSON } from './types';
 
 describe("Protocol adaptor list is complete", () => {
-    it("FEES", () => {
-        const d = data(AdapterType.FEES).default
+    it("FEES", async () => {
+        const d = (await data(AdapterType.FEES)).default
         expect(d).toMatchSnapshot()
     });
 });
