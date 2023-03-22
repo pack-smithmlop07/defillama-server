@@ -10,6 +10,5 @@ export enum CATEGORIES {
     Liquid_Staking = 'Liquid Staking',
     Yield = 'Yield',
     Synthetics = 'Synthetics',
-    Rollup = 'Rollup',
-    Collection = 'Collection'
+    Rollup = 'Rollup'
 }
