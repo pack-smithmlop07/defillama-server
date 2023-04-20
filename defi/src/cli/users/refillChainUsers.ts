@@ -31,6 +31,9 @@ async function main() {
                             const date = new Date(`${dateString} UTC`)
                             const start = Math.round(date.getTime() / 1e3)
                             const end = start + 24 * 3600
+                            if(end > Date.now()/1e3){
+                                return
+                            }
                             try{
                                 await storeUsers(start, end, id, chain, users) // if already stored -> don't overwrite
                             } catch(e){
